@@ -195,7 +195,7 @@ if menu == "Market Dashboard":
 
             with tab_info:
                 col_f1, col_f2 = st.columns(2)
-                                with col_f1:
+                with col_f1:
                     st.write("**Recent Financials**")
                     try:
                         if stock_obj is not None:
@@ -215,15 +215,6 @@ if menu == "Market Dashboard":
             with tab_news:
                 st.markdown("### Top Stories")
                 news = stock_obj.news if stock_obj is not None else []
-
-
-                with col_f2:
-                    st.write("**Company Profile**")
-                    st.write(info.get('longBusinessSummary', 'N/A')[:500] + "...")
-
-            with tab_news:
-                st.markdown("### Top Stories")
-                news = stock_obj.news
                 valid_news_count = 0
                 if news:
                     for item in news:
