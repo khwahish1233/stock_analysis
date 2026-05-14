@@ -195,9 +195,28 @@ if menu == "Market Dashboard":
 
             with tab_info:
                 col_f1, col_f2 = st.columns(2)
-                with col_f1:
+                                with col_f1:
                     st.write("**Recent Financials**")
-                    st.dataframe(stock_obj.financials.head(5), use_container_width=True)
+                    try:
+                        if stock_obj is not None:
+                            fins = stock_obj.financials
+                            if hasattr(fins, 'head') and not fins.empty:
+                                st.dataframe(fins.head(5), use_container_width=True)
+                            else:
+                                st.info("Financial data not available for this ticker.")
+                        else:
+                            st.info("Stock information could not be loaded.")
+                    except Exception:
+                        st.info("Financial data not available for this ticker.")
+                with col_f2:
+                    st.write("**Company Profile**")
+                    st.write(info.get('longBusinessSummary', 'N/A')[:500] + "...")
+
+            with tab_news:
+                st.markdown("### Top Stories")
+                news = stock_obj.news if stock_obj is not None else []
+
+
                 with col_f2:
                     st.write("**Company Profile**")
                     st.write(info.get('longBusinessSummary', 'N/A')[:500] + "...")
